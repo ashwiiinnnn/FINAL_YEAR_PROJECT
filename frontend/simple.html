@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inshallah Test UI</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 2rem; }
+        #status { margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Decentralized Authentication - simple test</h1>
+    <p>This page is just a quick static check that the backend is reachable.</p>
+    <button id="check">Check /health</button>
+    <div id="status">Not checked yet.</div>
+
+    <script>
+        document.getElementById('check').addEventListener('click', async () => {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = 'Checking...';
+            try {
+                const res = await fetch('http://localhost:3001/health');
+                const data = await res.json();
+                statusEl.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                statusEl.textContent = 'Error: ' + err.message;
+            }
+        });
+    </script>
+</body>
+</html>
